@@ -3,7 +3,11 @@ package testbed;
 import java.util.*;
 
 public class Main {
+
+    private static final Random RANDOM = new Random();
+
     public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
@@ -19,6 +23,8 @@ public class Main {
                     handleBinarySearch(scanner);
                     break;
                 case "3":
+                    handleQuadraticSort();
+                    break;
                 case "4":
                 case "5":
                     System.out.println("Choice " + choice + " not implemented.");
@@ -48,7 +54,7 @@ public class Main {
         System.out.println("4)     n * log(n) type of sorting");
         System.out.println("5)     Sorting performance");
         System.out.println();
-        System.out.println("Q)     Quit");
+        System.out.println("q/Q)   Quit");
         System.out.println();
         System.out.print("Your choice: ");
     }
@@ -119,6 +125,51 @@ public class Main {
             } catch (NumberFormatException e) {
                 System.out.print("Please enter a valid integer: ");
             }
+        }
+    }
+
+    private static void handleQuadraticSort() {
+        int[] numbers = generateRandomIntArray(10, -100, 100);
+
+        System.out.println();
+        System.out.println("Data set before insertion sorting:");
+        printArray(numbers);
+
+        insertionSort(numbers);
+
+        System.out.println();
+        System.out.println("Data set after insertion sorting:");
+        printArray(numbers);
+    }
+
+    private static void printArray(int[] array) {
+        for (int i = 0; i < array.length; i++) {
+            if (i > 0) {
+                System.out.print(" ");
+            }
+            System.out.print(array[i]);
+        }
+        System.out.println();
+    }
+
+    private static int[] generateRandomIntArray(int size, int minInclusive, int maxInclusive) {
+        int[] array = new int[size];
+        int bound = maxInclusive - minInclusive + 1;
+        for (int i = 0; i < size; i++) {
+            array[i] = minInclusive + RANDOM.nextInt(bound);
+        }
+        return array;
+    }
+
+    private static void insertionSort(int[] array) {
+        for (int i = 1; i < array.length; i++) {
+            int key = array[i];
+            int j = i - 1;
+            while (j >= 0 && array[j] > key) {
+                array[j + 1] = array[j];
+                j--;
+            }
+            array[j + 1] = key;
         }
     }
 }
