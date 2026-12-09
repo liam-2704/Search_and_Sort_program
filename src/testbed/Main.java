@@ -1,13 +1,13 @@
 package testbed;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Scanner;
 
 public class Main {
 
-    private static final Random RANDOM = new Random();
-
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
@@ -72,18 +72,9 @@ public class Main {
         System.out.print("In the list are values 0, ..., 9; which value would you like to search with linear search? ");
         int target = readInt(scanner);
 
-        boolean found = linearSearch(data, target);
+        boolean found = SearchAlgorithms.linearSearch(data, target);
         System.out.println();
         System.out.println(found ? "Found" : "Not found");
-    }
-
-    private static boolean linearSearch(List<Integer> list, int target) {
-        for (int value : list) {
-            if (value == target) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static void handleBinarySearch(Scanner scanner) {
@@ -93,28 +84,23 @@ public class Main {
         System.out.print("In the list are values 0, ..., 9; which value would you like to search with binary search? ");
         int target = readInt(scanner);
 
-        boolean found = binarySearch(data, target);
+        boolean found = SearchAlgorithms.binarySearch(data, target);
         System.out.println();
         System.out.println(found ? "Found" : "Not found");
     }
 
-    private static boolean binarySearch(List<Integer> sortedList, int target) {
-        int low = 0;
-        int high = sortedList.size() - 1;
+    private static void handleQuadraticSort() {
+        int[] numbers = SortAlgorithms.generateRandomIntArray(10, -100, 100);
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-            int midVal = sortedList.get(mid);
+        System.out.println();
+        System.out.println("Data set before insertion sorting:");
+        SortAlgorithms.printArray(numbers);
 
-            if (midVal == target) {
-                return true;
-            } else if (midVal < target) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
-            }
-        }
-        return false;
+        SortAlgorithms.insertionSort(numbers);
+
+        System.out.println();
+        System.out.println("Data set after insertion sorting:");
+        SortAlgorithms.printArray(numbers);
     }
 
     private static int readInt(Scanner scanner) {
@@ -125,51 +111,6 @@ public class Main {
             } catch (NumberFormatException e) {
                 System.out.print("Please enter a valid integer: ");
             }
-        }
-    }
-
-    private static void handleQuadraticSort() {
-        int[] numbers = generateRandomIntArray(10, -100, 100);
-
-        System.out.println();
-        System.out.println("Data set before insertion sorting:");
-        printArray(numbers);
-
-        insertionSort(numbers);
-
-        System.out.println();
-        System.out.println("Data set after insertion sorting:");
-        printArray(numbers);
-    }
-
-    private static void printArray(int[] array) {
-        for (int i = 0; i < array.length; i++) {
-            if (i > 0) {
-                System.out.print(" ");
-            }
-            System.out.print(array[i]);
-        }
-        System.out.println();
-    }
-
-    private static int[] generateRandomIntArray(int size, int minInclusive, int maxInclusive) {
-        int[] array = new int[size];
-        int bound = maxInclusive - minInclusive + 1;
-        for (int i = 0; i < size; i++) {
-            array[i] = minInclusive + RANDOM.nextInt(bound);
-        }
-        return array;
-    }
-
-    private static void insertionSort(int[] array) {
-        for (int i = 1; i < array.length; i++) {
-            int key = array[i];
-            int j = i - 1;
-            while (j >= 0 && array[j] > key) {
-                array[j + 1] = array[j];
-                j--;
-            }
-            array[j + 1] = key;
         }
     }
 }
