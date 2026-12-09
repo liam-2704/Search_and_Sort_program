@@ -26,6 +26,8 @@ public class Main {
                     handleQuadraticSort();
                     break;
                 case "4":
+                    handleLogLinearSort();
+                    break;
                 case "5":
                     System.out.println("Choice " + choice + " not implemented.");
                     break;
@@ -112,5 +114,19 @@ public class Main {
                 System.out.print("Please enter a valid integer: ");
             }
         }
+    }
+
+    private static void handleLogLinearSort() {
+        int[] numbers = SortAlgorithms.generateRandomIntArray(10, -100, 100);
+
+        System.out.println();
+        System.out.println("Data set before quicksort:");
+        SortAlgorithms.printArray(numbers);
+
+        SortAlgorithms.quickSort(numbers, 0, numbers.length - 1);
+
+        System.out.println();
+        System.out.println("Data set after quicksort:");
+        SortAlgorithms.printArray(numbers);
     }
 }
