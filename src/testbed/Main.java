@@ -1,9 +1,6 @@
 package testbed;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class Main {
 
@@ -29,7 +26,7 @@ public class Main {
                     handleLogLinearSort();
                     break;
                 case "5":
-                    System.out.println("Choice " + choice + " not implemented.");
+                    handleSortingPerformance();
                     break;
                 case "q":
                 case "Q":
@@ -128,5 +125,67 @@ public class Main {
         System.out.println();
         System.out.println("Data set after quicksort:");
         SortAlgorithms.printArray(numbers);
+    }
+
+    private static void handleSortingPerformance() {
+        int baseN = 1000;
+        int steps = 10;
+        int[] sizes = new int[steps];
+        for (int i = 0; i < steps; i++) {
+            sizes[i] = baseN * (i + 1);
+        }
+
+        String[] names = { "bubbleSort", "insertionSort", "mergeSort", "quickSort" };
+        long[][] comparisons = new long[names.length][steps];
+        long[][] timesMs = new long[names.length][steps];
+
+        for (int s = 0; s < steps; s++) {
+            SortItem[] baseData = SortAlgorithms.generateRandomSortItems(sizes[s], -100000L, 100000L);
+
+            for (int a = 0; a < names.length; a++) {
+                SortItem[] copy = Arrays.copyOf(baseData, baseData.length);
+                SortItem.resetComparisons();
+                long startNs = System.nanoTime();
+
+                switch (a) {
+                    case 0:
+                        SortAlgorithms.bubbleSort(copy);
+                        break;
+                    case 1:
+                        SortAlgorithms.insertionSort(copy);
+                        break;
+                    case 2:
+                        SortAlgorithms.mergeSort(copy);
+                        break;
+                    case 3:
+                        SortAlgorithms.quickSort(copy, 0, copy.length - 1);
+                        break;
+                }
+
+                long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
+                comparisons[a][s] = SortItem.getComparisonCount();
+                timesMs[a][s] = elapsedMs;
+            }
+        }
+
+        System.out.printf("%-34s", "");
+        for (int size : sizes) {
+            System.out.printf("%-12d", size);
+        }
+        System.out.println();
+
+        for (int a = 0; a < names.length; a++) {
+            System.out.printf("%-34s", names[a] + ",random,comparisons");
+            for (int s = 0; s < steps; s++) {
+                System.out.printf("%-12d", comparisons[a][s]);
+            }
+            System.out.println();
+
+            System.out.printf("%-34s", names[a] + ",random,ms");
+            for (int s = 0; s < steps; s++) {
+                System.out.printf("%-12d", timesMs[a][s]);
+            }
+            System.out.println();
+        }
     }
 }
